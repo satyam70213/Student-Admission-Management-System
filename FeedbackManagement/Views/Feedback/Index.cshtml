@@ -1,0 +1,79 @@
+﻿@model FeedbackManagement.Models.Feedback
+
+@{
+    ViewData["Title"] = "Feedback Form";
+}
+
+<div class="container mt-5">
+
+    <h2 class="text-center text-primary">
+        Feedback Management System
+    </h2>
+
+    <p class="text-center">
+        Please share your valuable feedback with us.
+    </p>
+
+    <div class="card shadow p-4 mt-4">
+
+        <form asp-controller="Feedback"
+              asp-action="Index"
+              method="post">
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Name, "Your Name")
+                @Html.TextBoxFor(m => m.Name,
+                    new { @class = "form-control", placeholder = "Enter your name" })
+                @Html.ValidationMessageFor(m => m.Name,
+                    "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Email, "Email Address")
+                @Html.TextBoxFor(m => m.Email,
+                    new { @class = "form-control", placeholder = "Enter your email" })
+                @Html.ValidationMessageFor(m => m.Email,
+                    "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Rating, "Your Rating")
+                @Html.DropDownListFor(m => m.Rating,
+                    new SelectList(new[] {
+                        new { Value = 1, Text = "1 - Poor" },
+                        new { Value = 2, Text = "2 - Fair" },
+                        new { Value = 3, Text = "3 - Good" },
+                        new { Value = 4, Text = "4 - Very Good" },
+                        new { Value = 5, Text = "5 - Excellent" }
+                    }, "Value", "Text"),
+                    "-- Select Rating --",
+                    new { @class = "form-select" })
+
+                @Html.ValidationMessageFor(m => m.Rating,
+                    "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Comments, "Your Comments")
+                @Html.TextAreaFor(m => m.Comments,
+                    new { @class = "form-control", rows = "4", placeholder = "Write your feedback here..." })
+                @Html.ValidationMessageFor(m => m.Comments,
+                    "", new { @class = "text-danger" })
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary px-5">
+                    Submit Feedback
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
